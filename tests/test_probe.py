@@ -44,7 +44,7 @@ class FakeSplunkd(BaseHTTPRequestHandler):
                                                            "instance_type": "cloud", "version": "10.2"}}]})
         if path == "/servicesNS/admin/dmx/openapi/v1":
             return self._json(200, DMX_SPEC)
-        if path == "/services/apps/local/dmx_cmp":
+        if path in ("/services/apps/local/dmx_cmp", "/services/apps/local/SA-ITOA"):
             return self._json(404, {"messages": [{"type": "ERROR", "text": "Could not find object id=dmx_cmp"}]})
         if path == "/services/authentication/users":
             return self._json(403, {"messages": [{"type": "ERROR", "text": "Insufficient permissions"}]})
@@ -177,6 +177,47 @@ class BackendTests(unittest.TestCase):
         for hdrs in seen.values():
             self.assertFalse(hdrs and any(TOKEN in str(v) for v in hdrs.values()))
 
+    def test_itsi_endpoint_failure_is_diagnosed(self):
+        _, r = self.req(action="probe", id="53")
+        self.assertEqual(r["status"], "fail")
+        self.assertIn("'SA-ITOA' is not installed", r["reason"])
+
+    def test_session_user_with_special_chars_accepted(self):
+        r = {"query": [["action", "probe"], ["id", "4"], ["user", "a+b@x.com"]],
+             "session": {"authtoken": TOKEN, "user": "a+b@x.com"}, "server": {"rest_uri": self.uri}}
+        resp = handler.dispatch(r, self.settings)
+        self.assertEqual(resp["status"], 200)
+        body = json.loads(resp["payload"])
+        self.assertIn("/servicesNS/a%2Bb@x.com/dmx/openapi/v1", body["steps"][0]["url"])
+        # a different, non-session value is still strictly validated
+        r["query"][2] = ["user", "x y"]
+        self.assertRaises(ValueError, handler.dispatch, r, self.settings)
+
+    def test_acs_endpoint_404_fails_but_401_passes(self):
+        orig = core.http_get
+
+        def fake(status):
+            def f(url, settings, headers=None, zone="public"):
+                res = core.FetchResult(url)
+                if "/status" in url:
+                    res.status = status
+                else:
+                    res.status, res.body = 200, json.dumps(DMX_SPEC).encode()
+                    res.headers = {"content-type": "application/json"}
+                return res
+            return f
+        try:
+            core.http_get = fake(401)
+            _, r = self.req(action="probe", id="11", stack="acme")
+            self.assertTrue(r["steps"][0]["ok"])
+            self.assertNotIn("Endpoint check", r["reason"])
+            core.http_get = fake(404)
+            _, r = self.req(action="probe", id="11", stack="typo")
+            self.assertFalse(r["steps"][0]["ok"])
+            self.assertIn("Check the {stack} value", r["reason"])
+        finally:
+            core.http_get = orig
+
     def test_invalid_placeholder_rejected(self):
         resp = handler.ProbeHandler().handle(json.dumps({"query": [["action", "catalogue"], ["stack", "a/../b"]],
                                                          "session": {"user": "u", "authtoken": TOKEN}}))
@@ -205,6 +246,13 @@ class AnalysisTests(unittest.TestCase):
         a = core.analyse_schema(self.fr('{"entry": []}'))
         self.assertFalse(a["valid"])
         self.assertIn("no top-level", a["reason"])
+
+    def test_truncated_body_rejected(self):
+        f = self.fr("openapi: 3.0.0\ninfo:\n  title: Big\n", "text/yaml")
+        f.truncated = True
+        a = core.analyse_schema(f)
+        self.assertFalse(a["valid"])
+        self.assertIn("max_schema_mb", a["reason"])
 
     def test_find_heretto_link(self):
         page = ('<a href="/css/openapi-content_default.css?v=1">x</a>'

@@ -87,7 +87,13 @@ def dispatch(req, settings=None):
     ctx = core.Context(settings, splunkd_uri=server.get("rest_uri"), session_key=session.get("authtoken"))
     action = q.get("action", "context")
 
-    params = core.validate_params({k: q.get(k, "") for k in core.PLACEHOLDERS})
+    raw = {k: q.get(k, "") for k in core.PLACEHOLDERS}
+    # The UI pre-fills {user} with the session user, whose name may contain characters
+    # (e.g. '+', spaces) the strict check rejects. It comes from splunkd and is
+    # URL-quoted on substitution, so take it as is instead of failing every request.
+    if user and (raw.get("user") or "").strip() == user:
+        raw["user"] = ""
+    params = core.validate_params(raw)
     params.setdefault("user", user)
     params.setdefault("owner", "nobody")
     params.setdefault("app", "search")

@@ -22,13 +22,13 @@ The **Custom probe** panel lets you try any public https URL on the allow list, 
 ## Install
 
 ```bash
-./package.sh                      # -> dist/openapi_schema_probe-1.0.0.tar.gz
+./package.sh                      # -> dist/openapi_schema_probe-1.0.1.spl (and .tar.gz)
 ```
 
 * **Splunk Cloud:** upload the package as a private app (*Apps → Manage apps → Upload app*, or `acs apps install private`). It goes through AppInspect vetting.
 * **Splunk Enterprise:** *Apps → Install app from file*, or extract it into `$SPLUNK_HOME/etc/apps/` and restart.
 
-Open **OpenAPI Schema Probe** from the app bar. The dashboard and the REST endpoint (`/services/openapi_probe`) are restricted to `admin` and `sc_admin` through the `list_openapi_probe` capability. To give other roles access, grant them that capability.
+Open **OpenAPI Schema Probe** from the app bar. The dashboard and the REST endpoint (`/services/openapi_probe`) are restricted to `admin` and `sc_admin` through the `list_openapi_probe` capability. To give other roles access, grant them that capability and give them read access to the `schema_probe` view (its default permissions in `metadata/default.meta` list only `admin` and `sc_admin`).
 
 ## Configuration: `local/openapi_probe.conf`
 
@@ -36,10 +36,14 @@ Open **OpenAPI Schema Probe** from the app bar. The dashboard and the REST endpo
 [settings]
 timeout = 20
 max_schema_mb = 25
-https_proxy =                       # used for PUBLIC fetches only
+# Used for PUBLIC fetches only.
+https_proxy =
 allowed_public_host_suffixes = splunk.com, splunkcloud.com, splunk.deploy.heretto.com
-verify_local_tls = false            # loopback call to the instance's own splunkd
+# Loopback call to the instance's own splunkd.
+verify_local_tls = false
 ```
+
+Splunk .conf files do not support comments at the end of a line. Put each comment on its own line, as shown above.
 
 **Splunk Cloud egress:** public probes make outbound HTTPS requests from the search head. If public rows fail with *Timed out* or *No network route*, the stack's outbound access is blocked. Public probes then cannot run from that stack, but private probes still work.
 

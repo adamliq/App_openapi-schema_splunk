@@ -19,6 +19,7 @@ require([
         schemas: {},        // schema_key -> {body, meta}
         schemaInflight: {}, // schema_key -> promise
         running: 0,
+        generation: 0,      // bumped when placeholder values change; stale probe results are dropped
         filter: '',
         params: { stack: '', user: '', owner: 'nobody', app: 'search' }
     };
@@ -316,6 +317,7 @@ require([
     // ---------------------------------------------------------------- probes
     // Rows sharing one schema (e.g. 7 DMX rows, 9 ACS rows) download it once per run.
     function probeEntry(e, runCache) {
+        var gen = state.generation;
         state.results[e.id] = { status: 'running' };
         rerenderRow(e.id);
 
@@ -340,10 +342,12 @@ require([
             }
             var copy = $.extend({}, res);
             delete copy.schema_body;
+            if (gen !== state.generation) { return copy; }  // placeholders changed meanwhile
             state.results[e.id] = copy;
             rerenderRow(e.id);
             return copy;
         }, function (err) {
+            if (gen !== state.generation) { return $.Deferred().resolve().promise(); }
             state.results[e.id] = { status: 'error', reason: String(err) };
             rerenderRow(e.id);
             return $.Deferred().resolve().promise();
@@ -354,18 +358,15 @@ require([
         var schemaStep = (schemaRes.steps || []).filter(function (s) { return s.kind === 'schema'; })[0];
         var steps = (epRes.steps || []).concat(schemaStep ? [$.extend({}, schemaStep, { reason: schemaStep.reason + ' (shared with row ' + schemaRes.id + ')' })] : []);
         var out = $.extend({}, epRes, { steps: steps, schema_available: schemaRes.schema_available, schema_meta: schemaRes.schema_meta });
-        if (!e.endpoint) {
-            out.status = schemaRes.status;
-            out.reason = schemaRes.reason;
-        } else if (schemaRes.schema_available) {
-            out.status = 'success';
-            out.reason = schemaRes.reason;
-            if (epRes.steps && epRes.steps[0] && !epRes.steps[0].ok) {
-                out.reason = out.reason.replace(/\.?$/, '.') + ' Endpoint check: ' + epRes.steps[0].reason;
-            }
-        } else {
-            out.status = 'fail';
-            out.reason = schemaRes.reason;
+        // Build the reason from the shared schema step only: schemaRes.reason may carry
+        // the other row's own endpoint-check note.
+        var schemaReason = schemaStep
+            ? (schemaRes.schema_available ? 'Schema retrieved. ' : 'Schema not retrieved: ') + schemaStep.reason
+            : schemaRes.reason;
+        out.status = schemaRes.schema_available ? 'success' : 'fail';
+        out.reason = schemaReason;
+        if (e.endpoint && schemaRes.schema_available && epRes.steps && epRes.steps[0] && !epRes.steps[0].ok) {
+            out.reason = out.reason.replace(/\.?$/, '.') + ' Endpoint check: ' + epRes.steps[0].reason;
         }
         return out;
     }
@@ -421,6 +422,7 @@ require([
         clearTimeout(paramTimer);
         paramTimer = setTimeout(function () {
             // Placeholder values change resolved URLs: earlier results no longer apply.
+            state.generation++;
             state.results = {};
             loadCatalogue().fail(showFatal);
         }, 400);

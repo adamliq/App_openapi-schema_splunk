@@ -235,6 +235,10 @@ def describe_network_error(reason):
 # Schema analysis
 # --------------------------------------------------------------------------
 
+def fmt_size(n):
+    return "%.1f MB" % (n / 1048576.0)
+
+
 _YAML_OPENAPI = re.compile(r"^(openapi|swagger)\s*:\s*['\"]?([0-9][\w.\-]*)", re.M)
 
 
@@ -242,6 +246,10 @@ def analyse_schema(fetch):
     """Decide whether a fetched body is an OpenAPI/Swagger document."""
     info = {"valid": False, "format": None, "spec_version": None, "title": None,
             "api_version": None, "paths": None, "bytes": len(fetch.body)}
+    if fetch.truncated:
+        info["reason"] = ("Response is larger than the max_schema_mb limit (%s), so it was cut off and not accepted"
+                          % fmt_size(len(fetch.body)))
+        return info
     text = fetch.text()
     stripped = text.lstrip()
     if not stripped:
@@ -528,8 +536,10 @@ def run_probe(ctx, entry, params, include_schema=True, include_body=True):
         elif ep["type"] == "external":
             f = ctx.public_get(ep["resolved"])
             reachable, ok, reason = interpret_endpoint(f, "external")
-            ep_ok = reachable
-            out["steps"].append(_step("endpoint", "public", ep["resolved"], f, ok, reason, {"reachable": reachable}))
+            # No credentials are sent to external hosts, so 401/403 are the expected
+            # sign that the endpoint exists. 404 (wrong {stack}) and 5xx are failures.
+            ep_ok = reachable and (ok or f.status in (401, 403))
+            out["steps"].append(_step("endpoint", "public", ep["resolved"], f, ep_ok, reason, {"reachable": reachable}))
         else:
             try:
                 f = ctx.local_get(ep["resolved"])
@@ -539,6 +549,10 @@ def run_probe(ctx, entry, params, include_schema=True, include_body=True):
             else:
                 reachable, ok, reason = interpret_endpoint(f, "local")
                 ep_ok = ok
+                if not ok and entry.get("diagnose_app") and not r.get("schema"):
+                    diag = diagnose_app(ctx, entry["diagnose_app"])
+                    if diag:
+                        reason += " " + diag
                 out["steps"].append(_step("endpoint", "private", ep["resolved"], f, ok, reason, {"reachable": reachable}))
 
     # 2) schema retrieval
@@ -554,7 +568,11 @@ def run_probe(ctx, entry, params, include_schema=True, include_body=True):
             if sc["type"] == "public":
                 step, body, fname, analysis = probe_public_schema(ctx, sc["resolved"], entry)
             else:
-                step, body, fname, analysis = probe_local_schema(ctx, sc["resolved"], entry)
+                try:
+                    step, body, fname, analysis = probe_local_schema(ctx, sc["resolved"], entry)
+                except ValueError as e:
+                    step = {"kind": "schema", "zone": "private", "url": sc["resolved"], "ok": False, "reason": str(e)}
+                    body = fname = analysis = None
                 if not step["ok"] and entry.get("diagnose_app"):
                     diag = diagnose_app(ctx, entry["diagnose_app"])
                     if diag:
