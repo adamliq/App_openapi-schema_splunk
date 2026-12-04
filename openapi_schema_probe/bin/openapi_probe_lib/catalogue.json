@@ -1,0 +1,893 @@
+{
+ "as_of": "2026-12-04",
+ "entries": [
+  {
+   "id": 1,
+   "name": "Admin Config Service (ACS)",
+   "access": "Public contract",
+   "namespace": "https://admin.splunk.com/{stack}/adminconfig/v2",
+   "category": "public",
+   "endpoint": {
+    "type": "external",
+    "url": "https://admin.splunk.com/{stack}/adminconfig/v2/status"
+   },
+   "schema": {
+    "type": "public",
+    "url": "https://admin.splunk.com/service/info/specs/v2/openapi.json",
+    "label": "ACS JSON"
+   },
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 2,
+   "name": "Configuration Management",
+   "access": "Public documentation",
+   "namespace": "Configuration Management",
+   "category": "public",
+   "endpoint": null,
+   "schema": {
+    "type": "public",
+    "url": "https://help.splunk.com/en/splunk-cloud-platform/leverage-rest-apis/rest-api-reference/10.5.2605/configuration-endpoints/openapi-based-configuration-management-endpoint-descriptions",
+    "label": "Contract download",
+    "doc_page": true
+   },
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 3,
+   "name": "Mission Control Automation",
+   "access": "Public documentation",
+   "namespace": "Mission Control Automation",
+   "category": "public",
+   "endpoint": null,
+   "schema": {
+    "type": "public",
+    "url": "https://help.splunk.com/en/splunk-enterprise-security-7/mission-control/api-reference/splunk-mission-control-automation-api-reference-3.1.0",
+    "label": "Automation API 3.1.0 download",
+    "doc_page": true
+   },
+   "diagnose_app": null,
+   "note": "From the ES 7 documentation. Check that it applies to your installed version."
+  },
+  {
+   "id": 4,
+   "name": "Data Management Service (DMX)",
+   "access": "Authenticated",
+   "namespace": "/servicesNS/{user}/dmx",
+   "category": "private",
+   "endpoint": null,
+   "schema": {
+    "type": "local",
+    "url": "/servicesNS/{user}/dmx/openapi/v1",
+    "label": "DMX contract"
+   },
+   "diagnose_app": "dmx",
+   "note": null
+  },
+  {
+   "id": 5,
+   "name": "Ingest Processor",
+   "access": "Authenticated",
+   "namespace": "/servicesNS/{user}/dmx",
+   "category": "private",
+   "endpoint": null,
+   "schema": {
+    "type": "local",
+    "url": "/servicesNS/{user}/dmx/openapi/v1",
+    "label": "DMX contract"
+   },
+   "diagnose_app": "dmx",
+   "note": null
+  },
+  {
+   "id": 6,
+   "name": "Edge Processor",
+   "access": "Authenticated",
+   "namespace": "/servicesNS/{user}/dmx",
+   "category": "private",
+   "endpoint": null,
+   "schema": {
+    "type": "local",
+    "url": "/servicesNS/{user}/dmx/openapi/v1",
+    "label": "DMX contract"
+   },
+   "diagnose_app": "dmx",
+   "note": null
+  },
+  {
+   "id": 7,
+   "name": "Pipeline management",
+   "access": "Authenticated",
+   "namespace": "/servicesNS/{user}/dmx",
+   "category": "private",
+   "endpoint": null,
+   "schema": {
+    "type": "local",
+    "url": "/servicesNS/{user}/dmx/openapi/v1",
+    "label": "DMX contract"
+   },
+   "diagnose_app": "dmx",
+   "note": null
+  },
+  {
+   "id": 8,
+   "name": "Pipeline deployment",
+   "access": "Authenticated",
+   "namespace": "/servicesNS/{user}/dmx",
+   "category": "private",
+   "endpoint": null,
+   "schema": {
+    "type": "local",
+    "url": "/servicesNS/{user}/dmx/openapi/v1",
+    "label": "DMX contract"
+   },
+   "diagnose_app": "dmx",
+   "note": null
+  },
+  {
+   "id": 9,
+   "name": "Destinations",
+   "access": "Authenticated",
+   "namespace": "/servicesNS/{user}/dmx",
+   "category": "private",
+   "endpoint": null,
+   "schema": {
+    "type": "local",
+    "url": "/servicesNS/{user}/dmx/openapi/v1",
+    "label": "DMX contract"
+   },
+   "diagnose_app": "dmx",
+   "note": null
+  },
+  {
+   "id": 10,
+   "name": "Sourcetype synchronisation",
+   "access": "Authenticated",
+   "namespace": "/servicesNS/{user}/dmx",
+   "category": "private",
+   "endpoint": null,
+   "schema": {
+    "type": "local",
+    "url": "/servicesNS/{user}/dmx/openapi/v1",
+    "label": "DMX contract"
+   },
+   "diagnose_app": "dmx",
+   "note": null
+  },
+  {
+   "id": 11,
+   "name": "Index management",
+   "access": "Public contract",
+   "namespace": "https://admin.splunk.com/{stack}/adminconfig/v2",
+   "category": "public",
+   "endpoint": {
+    "type": "external",
+    "url": "https://admin.splunk.com/{stack}/adminconfig/v2/status"
+   },
+   "schema": {
+    "type": "public",
+    "url": "https://admin.splunk.com/service/info/specs/v2/openapi.json",
+    "label": "ACS JSON"
+   },
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 12,
+   "name": "HEC token management",
+   "access": "Public contract",
+   "namespace": "https://admin.splunk.com/{stack}/adminconfig/v2",
+   "category": "public",
+   "endpoint": {
+    "type": "external",
+    "url": "https://admin.splunk.com/{stack}/adminconfig/v2/status"
+   },
+   "schema": {
+    "type": "public",
+    "url": "https://admin.splunk.com/service/info/specs/v2/openapi.json",
+    "label": "ACS JSON"
+   },
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 13,
+   "name": "Private app management",
+   "access": "Public contract",
+   "namespace": "https://admin.splunk.com/{stack}/adminconfig/v2",
+   "category": "public",
+   "endpoint": {
+    "type": "external",
+    "url": "https://admin.splunk.com/{stack}/adminconfig/v2/status"
+   },
+   "schema": {
+    "type": "public",
+    "url": "https://admin.splunk.com/service/info/specs/v2/openapi.json",
+    "label": "ACS JSON"
+   },
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 14,
+   "name": "Splunkbase app management",
+   "access": "Public contract",
+   "namespace": "https://admin.splunk.com/{stack}/adminconfig/v2",
+   "category": "public",
+   "endpoint": {
+    "type": "external",
+    "url": "https://admin.splunk.com/{stack}/adminconfig/v2/status"
+   },
+   "schema": {
+    "type": "public",
+    "url": "https://admin.splunk.com/service/info/specs/v2/openapi.json",
+    "label": "ACS JSON"
+   },
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 15,
+   "name": "IP allow lists",
+   "access": "Public contract",
+   "namespace": "https://admin.splunk.com/{stack}/adminconfig/v2",
+   "category": "public",
+   "endpoint": {
+    "type": "external",
+    "url": "https://admin.splunk.com/{stack}/adminconfig/v2/status"
+   },
+   "schema": {
+    "type": "public",
+    "url": "https://admin.splunk.com/service/info/specs/v2/openapi.json",
+    "label": "ACS JSON"
+   },
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 16,
+   "name": "Outbound ports",
+   "access": "Public contract",
+   "namespace": "https://admin.splunk.com/{stack}/adminconfig/v2",
+   "category": "public",
+   "endpoint": {
+    "type": "external",
+    "url": "https://admin.splunk.com/{stack}/adminconfig/v2/status"
+   },
+   "schema": {
+    "type": "public",
+    "url": "https://admin.splunk.com/service/info/specs/v2/openapi.json",
+    "label": "ACS JSON"
+   },
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 17,
+   "name": "Limits management",
+   "access": "Public contract",
+   "namespace": "https://admin.splunk.com/{stack}/adminconfig/v2",
+   "category": "public",
+   "endpoint": {
+    "type": "external",
+    "url": "https://admin.splunk.com/{stack}/adminconfig/v2/status"
+   },
+   "schema": {
+    "type": "public",
+    "url": "https://admin.splunk.com/service/info/specs/v2/openapi.json",
+    "label": "ACS JSON"
+   },
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 18,
+   "name": "Splunkd core",
+   "access": "Authenticated",
+   "namespace": "/services",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/server/info"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 19,
+   "name": "Namespaced services",
+   "access": "Authenticated",
+   "namespace": "/servicesNS",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/servicesNS/{user}/search/data/ui/views?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 20,
+   "name": "Search API",
+   "access": "Authenticated",
+   "namespace": "/services/search",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/search/jobs?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 21,
+   "name": "Search API v2",
+   "access": "Authenticated",
+   "namespace": "/services/search/v2",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/search/v2/jobs?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 22,
+   "name": "Saved searches",
+   "access": "Authenticated",
+   "namespace": "/services/saved/searches",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/saved/searches?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 23,
+   "name": "Data inputs",
+   "access": "Authenticated",
+   "namespace": "/services/data/inputs",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/data/inputs/all?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 24,
+   "name": "Modular inputs",
+   "access": "Authenticated",
+   "namespace": "/services/data/modular-inputs",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/data/modular-inputs?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 25,
+   "name": "HEC ingestion",
+   "access": "Authenticated",
+   "namespace": "/services/collector",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/collector/health"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 26,
+   "name": "KV Store configuration",
+   "access": "Authenticated",
+   "namespace": "/servicesNS/{owner}/{app}/storage/collections/config",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/servicesNS/{owner}/{app}/storage/collections/config?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 27,
+   "name": "KV Store data",
+   "access": "Authenticated",
+   "namespace": "/servicesNS/{owner}/{app}/storage/collections/data",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/servicesNS/{owner}/{app}/storage/collections/data?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 28,
+   "name": "Application management",
+   "access": "Authenticated",
+   "namespace": "/services/apps/local",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/apps/local?count=1"
+   },
+   "schema": {
+    "type": "public",
+    "url": "https://admin.splunk.com/service/info/specs/v2/openapi.json",
+    "label": "ACS alternative",
+    "alternative": true
+   },
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 29,
+   "name": "Authentication",
+   "access": "Authenticated",
+   "namespace": "/services/authentication",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/authentication/users?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 30,
+   "name": "Authorisation",
+   "access": "Authenticated",
+   "namespace": "/services/authorization",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/authorization/roles?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 31,
+   "name": "Configuration files",
+   "access": "Authenticated",
+   "namespace": "/services/configs",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/configs/conf-server?count=1"
+   },
+   "schema": {
+    "type": "public",
+    "url": "https://help.splunk.com/en/splunk-cloud-platform/leverage-rest-apis/rest-api-reference/10.5.2605/configuration-endpoints/openapi-based-configuration-management-endpoint-descriptions",
+    "label": "Configuration alternative",
+    "doc_page": true,
+    "alternative": true
+   },
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 32,
+   "name": "Props configuration",
+   "access": "Authenticated",
+   "namespace": "/services/configs/conf-props",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/configs/conf-props?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 33,
+   "name": "Transforms configuration",
+   "access": "Authenticated",
+   "namespace": "/services/configs/conf-transforms",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/configs/conf-transforms?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 34,
+   "name": "Inputs configuration",
+   "access": "Authenticated",
+   "namespace": "/services/configs/conf-inputs",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/configs/conf-inputs?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 35,
+   "name": "Outputs configuration",
+   "access": "Authenticated",
+   "namespace": "/services/configs/conf-outputs",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/configs/conf-outputs?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 36,
+   "name": "Knowledge objects",
+   "access": "Authenticated",
+   "namespace": "/services/data",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/data/props/extractions?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 37,
+   "name": "Data models",
+   "access": "Authenticated",
+   "namespace": "/services/datamodel/model",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/datamodel/model?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 38,
+   "name": "Dashboards",
+   "access": "Authenticated",
+   "namespace": "/services/data/ui/views",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/data/ui/views?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 39,
+   "name": "Dashboard Studio",
+   "access": "App-specific",
+   "namespace": "Service-specific",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "No concrete REST path is published for this service. Use the custom probe with a path you know."
+  },
+  {
+   "id": 40,
+   "name": "Lookups",
+   "access": "Authenticated",
+   "namespace": "/services/data/lookup-table-files",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/data/lookup-table-files?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 41,
+   "name": "Macros",
+   "access": "Authenticated",
+   "namespace": "/services/configs/conf-macros",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/configs/conf-macros?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 42,
+   "name": "Alert actions",
+   "access": "Authenticated",
+   "namespace": "/services/alerts/alert_actions",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/services/alerts/alert_actions?count=1"
+   },
+   "schema": null,
+   "diagnose_app": null,
+   "note": null
+  },
+  {
+   "id": 43,
+   "name": "Federated Search",
+   "access": "Authenticated",
+   "namespace": "Service-specific",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "No concrete REST path is published for this service. Use the custom probe with a path you know."
+  },
+  {
+   "id": 44,
+   "name": "Federated Search for S3",
+   "access": "Cloud service",
+   "namespace": "Service-specific",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "No concrete REST path is published for this service. Use the custom probe with a path you know."
+  },
+  {
+   "id": 45,
+   "name": "Splunk native data catalogue",
+   "access": "Cloud service",
+   "namespace": "Service-specific",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "No concrete REST path is published for this service. Use the custom probe with a path you know."
+  },
+  {
+   "id": 46,
+   "name": "Enterprise Security",
+   "access": "App-specific",
+   "namespace": "Service-specific",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "No concrete REST path is published for this service. Use the custom probe with a path you know."
+  },
+  {
+   "id": 47,
+   "name": "ES findings",
+   "access": "App-specific",
+   "namespace": "Service-specific",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "No concrete REST path is published for this service. Use the custom probe with a path you know."
+  },
+  {
+   "id": 48,
+   "name": "ES investigations",
+   "access": "App-specific",
+   "namespace": "Service-specific",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "No concrete REST path is published for this service. Use the custom probe with a path you know."
+  },
+  {
+   "id": 49,
+   "name": "ES risk management",
+   "access": "App-specific",
+   "namespace": "Service-specific",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "No concrete REST path is published for this service. Use the custom probe with a path you know."
+  },
+  {
+   "id": 50,
+   "name": "ES detection management",
+   "access": "App-specific",
+   "namespace": "Service-specific",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "No concrete REST path is published for this service. Use the custom probe with a path you know."
+  },
+  {
+   "id": 51,
+   "name": "ES asset and identity",
+   "access": "App-specific",
+   "namespace": "Service-specific",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "No concrete REST path is published for this service. Use the custom probe with a path you know."
+  },
+  {
+   "id": 52,
+   "name": "Mission Control internal services",
+   "access": "Private / internal",
+   "namespace": "Service-specific",
+   "category": "internal",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "Private or internal service. It is not meant for customer access, so the app does not probe it."
+  },
+  {
+   "id": 53,
+   "name": "ITSI",
+   "access": "App-specific",
+   "namespace": "/servicesNS/nobody/SA-ITOA/itoa_interface",
+   "category": "private",
+   "endpoint": {
+    "type": "local",
+    "url": "/servicesNS/nobody/SA-ITOA/itoa_interface?count=1"
+   },
+   "schema": null,
+   "diagnose_app": "SA-ITOA",
+   "note": null
+  },
+  {
+   "id": 54,
+   "name": "DB Connect",
+   "access": "App-specific",
+   "namespace": "Service-specific",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "No concrete REST path is published for this service. Use the custom probe with a path you know."
+  },
+  {
+   "id": 55,
+   "name": "Splunk SOAR Cloud",
+   "access": "Cloud service",
+   "namespace": "Service-specific",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "No concrete REST path is published for this service. Use the custom probe with a path you know."
+  },
+  {
+   "id": 56,
+   "name": "Splunk Cloud Monitoring Console",
+   "access": "App-specific",
+   "namespace": "Service-specific",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "No concrete REST path is published for this service. Use the custom probe with a path you know."
+  },
+  {
+   "id": 57,
+   "name": "Splunk Web backend",
+   "access": "Private / internal",
+   "namespace": "Service-specific",
+   "category": "internal",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "Private or internal service. It is not meant for customer access, so the app does not probe it."
+  },
+  {
+   "id": 58,
+   "name": "DMX internal services",
+   "access": "Private / internal",
+   "namespace": "Service-specific",
+   "category": "internal",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "Private or internal service. It is not meant for customer access, so the app does not probe it."
+  },
+  {
+   "id": 59,
+   "name": "Cloud management backend",
+   "access": "Private / internal",
+   "namespace": "Service-specific",
+   "category": "internal",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "Private or internal service. It is not meant for customer access, so the app does not probe it."
+  },
+  {
+   "id": 60,
+   "name": "Private Splunk applications",
+   "access": "App-specific",
+   "namespace": "Defined by the app",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "The REST paths and schema depend on the app and its version. Use the custom probe with the app's path."
+  },
+  {
+   "id": 61,
+   "name": "Custom REST handlers",
+   "access": "App-specific",
+   "namespace": "Defined by the app",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "The REST paths and schema depend on the app and its version. Use the custom probe with the app's path."
+  },
+  {
+   "id": 62,
+   "name": "Technology add-ons",
+   "access": "App-specific",
+   "namespace": "Defined by the app",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "The REST paths and schema depend on the app and its version. Use the custom probe with the app's path."
+  },
+  {
+   "id": 63,
+   "name": "UCC-generated add-ons",
+   "access": "App-specific",
+   "namespace": "Defined by the app",
+   "category": "untestable",
+   "endpoint": null,
+   "schema": null,
+   "diagnose_app": null,
+   "note": "The REST paths and schema depend on the app and its version. Use the custom probe with the app's path."
+  },
+  {
+   "id": 64,
+   "name": "Data Management Service Enterprise",
+   "access": "Enterprise only",
+   "namespace": "/servicesNS/{user}/dmx_cmp",
+   "category": "private",
+   "endpoint": null,
+   "schema": {
+    "type": "local",
+    "url": "/servicesNS/{user}/dmx_cmp/openapi/v1",
+    "label": "DMX Enterprise contract"
+   },
+   "diagnose_app": "dmx_cmp",
+   "note": "Enterprise-only comparison. A 404 is expected on Splunk Cloud."
+  }
+ ]
+}
