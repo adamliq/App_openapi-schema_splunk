@@ -1,3 +1,4 @@
-dist/
+dist/*
+!dist/*.spl
 __pycache__/
 *.pyc

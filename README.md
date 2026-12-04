@@ -21,6 +21,8 @@ The **Custom probe** panel lets you try any public https URL on the allow list, 
 
 ## Install
 
+A ready-built package is committed at [`dist/openapi_schema_probe-1.0.1.spl`](dist/openapi_schema_probe-1.0.1.spl). To rebuild it from source:
+
 ```bash
 ./package.sh                      # -> dist/openapi_schema_probe-1.0.1.spl (and .tar.gz)
 ```
