@@ -21,10 +21,10 @@ The **Custom probe** panel lets you try any public https URL on the allow list, 
 
 ## Install
 
-A ready-built package is committed at [`dist/openapi_schema_probe-1.0.2.spl`](dist/openapi_schema_probe-1.0.2.spl). To rebuild it from source:
+A ready-built package is committed at [`dist/openapi_schema_probe-1.0.3.spl`](dist/openapi_schema_probe-1.0.3.spl). To rebuild it from source:
 
 ```bash
-./package.sh                      # -> dist/openapi_schema_probe-1.0.2.spl (and .tar.gz)
+./package.sh                      # -> dist/openapi_schema_probe-1.0.3.spl (and .tar.gz)
 ```
 
 * **Splunk Cloud:** upload the package as a private app (*Apps → Manage apps → Upload app*, or `acs apps install private`). It goes through AppInspect vetting.
